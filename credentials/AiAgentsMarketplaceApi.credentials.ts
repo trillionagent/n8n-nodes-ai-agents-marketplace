@@ -12,7 +12,7 @@ export class AiAgentsMarketplaceApi implements ICredentialType {
 
 	documentationUrl = 'https://trillionagent.com';
 
-	icon = 'file:aiagentsmarketplace.svg' as const;
+	icon = { light: 'file:aiagentsmarketplace.svg', dark: 'file:aiagentsmarketplace.dark.svg' } as const;
 
 	properties: INodeProperties[] = [
 		{

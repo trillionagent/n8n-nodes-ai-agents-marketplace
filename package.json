@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-ai-agents-marketplace",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n node for the AI Agents Marketplace: search AI agents and list categories and roles.",
   "keywords": [
     "n8n-community-node-package",

@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-ai-agents-marketplace",
+  "version": "0.1.0",
+  "description": "n8n node for the AI Agents Marketplace: search AI agents and list categories and roles.",
+  "keywords": [
+    "n8n-community-node-package",
+    "ai-agents-marketplace",
+    "ai agents",
+    "directory"
+  ],
+  "license": "MIT",
+  "homepage": "https://trillionagent.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trillionagent/n8n-nodes-ai-agents-marketplace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trillionagent/n8n-nodes-ai-agents-marketplace/issues"
+  },
+  "author": {
+    "name": "TrillionAgent",
+    "email": "info@trillionagent.com"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.js",
+    "dev": "tsc --watch",
+    "test": "node scripts/smoke-test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AiAgentsMarketplaceApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AiAgentsMarketplace/AiAgentsMarketplace.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.5.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "node": "n8n-nodes-ai-agents-marketplace.aiAgentsMarketplace",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing", "Miscellaneous"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://trillionagent.com" }],
+    "primaryDocumentation": [{ "url": "https://trillionagent.com" }]
+  }
+}

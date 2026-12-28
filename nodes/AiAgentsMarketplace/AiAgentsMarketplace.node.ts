@@ -5,8 +5,9 @@ import type {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
+	JsonObject,
 } from 'n8n-workflow';
-import { NodeApiError, NodeOperationError } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 type Operation = 'searchAgents' | 'listCategories' | 'listRoles';
 
@@ -25,7 +26,7 @@ export class AiAgentsMarketplace implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'AI Agents Marketplace',
 		name: 'aiAgentsMarketplace',
-		icon: 'file:aiagentsmarketplace.svg',
+		icon: { light: 'file:aiagentsmarketplace.svg', dark: 'file:aiagentsmarketplace.dark.svg' },
 		group: ['input'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
@@ -33,8 +34,8 @@ export class AiAgentsMarketplace implements INodeType {
 		defaults: {
 			name: 'AI Agents Marketplace',
 		},
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [
 			{
@@ -157,7 +158,7 @@ export class AiAgentsMarketplace implements INodeType {
 					continue;
 				}
 				if (error instanceof NodeOperationError) throw error;
-				throw new NodeApiError(this.getNode(), error as never, { itemIndex: i });
+				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
 

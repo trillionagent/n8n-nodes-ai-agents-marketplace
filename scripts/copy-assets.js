@@ -6,6 +6,8 @@ const root = path.join(__dirname, '..');
 const copies = [
   ['nodes/AiAgentsMarketplace/aiagentsmarketplace.svg', 'dist/nodes/AiAgentsMarketplace/aiagentsmarketplace.svg'],
   ['nodes/AiAgentsMarketplace/AiAgentsMarketplace.node.json', 'dist/nodes/AiAgentsMarketplace/AiAgentsMarketplace.node.json'],
+  ['nodes/AiAgentsMarketplace/aiagentsmarketplace.dark.svg', 'dist/nodes/AiAgentsMarketplace/aiagentsmarketplace.dark.svg'],
+  ['credentials/aiagentsmarketplace.dark.svg', 'dist/credentials/aiagentsmarketplace.dark.svg'],
   ['credentials/aiagentsmarketplace.svg', 'dist/credentials/aiagentsmarketplace.svg'],
 ];
 for (const [from, to] of copies) {

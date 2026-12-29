@@ -1,12 +1,12 @@
 // Runs the compiled node against a fake n8n runtime (no network) and checks requests and outputs.
 const assert = require('assert');
-const { AiAgentsMarketplace, cleanHost } = require('../dist/nodes/AiAgentsMarketplace/AiAgentsMarketplace.node.js');
+const { AiAgentsMarketplace, API_HOST } = require('../dist/nodes/AiAgentsMarketplace/AiAgentsMarketplace.node.js');
 const { AiAgentsMarketplaceApi } = require('../dist/credentials/AiAgentsMarketplaceApi.credentials.js');
 
 function fakeContext(params, response, calls, opts = {}) {
   return {
     getInputData: () => opts.items || [{ json: {} }],
-    getCredentials: async () => ({ apiKey: 'k', host: opts.host ?? 'demo.p.rapidapi.com' }),
+    getCredentials: async () => ({ apiKey: 'k' }),
     getNode: () => ({ name: 'AI Agents Marketplace', type: 'x', typeVersion: 1, position: [0, 0], parameters: {} }),
     getNodeParameter: (name) => params[name],
     continueOnFail: () => !!opts.continueOnFail,
@@ -31,7 +31,7 @@ async function run(params, response, opts) {
 
   let r = await run({ operation: 'searchAgents', query: ' accounting ', returnAll: true }, agents);
   assert.deepStrictEqual(r.out, agents);
-  assert.strictEqual(r.calls[0].options.url, 'https://demo.p.rapidapi.com/api/search');
+  assert.strictEqual(r.calls[0].options.url, `https://${API_HOST}/api/search`);
   assert.deepStrictEqual(r.calls[0].options.qs, { query: 'accounting' });
   assert.strictEqual(r.calls[0].cred, 'aiAgentsMarketplaceApi');
 
@@ -40,20 +40,14 @@ async function run(params, response, opts) {
 
   r = await run({ operation: 'listCategories' }, ['Accounting', 'Legal']);
   assert.deepStrictEqual(r.out, [{ category: 'Accounting' }, { category: 'Legal' }]);
-  assert.strictEqual(r.calls[0].options.url, 'https://demo.p.rapidapi.com/api/categories');
+  assert.strictEqual(r.calls[0].options.url, `https://${API_HOST}/api/categories`);
   assert.strictEqual(r.calls[0].options.qs, undefined);
 
   r = await run({ operation: 'listRoles' }, ['Tax Assistant']);
   assert.deepStrictEqual(r.out, [{ role: 'Tax Assistant' }]);
 
-  // A pasted URL is reduced to the host name.
-  assert.strictEqual(cleanHost(' https://demo.p.rapidapi.com/api/x '), 'demo.p.rapidapi.com');
-  r = await run({ operation: 'listRoles' }, [], { host: 'https://demo.p.rapidapi.com/' });
-  assert.strictEqual(r.calls[0].options.url, 'https://demo.p.rapidapi.com/api/roles');
-
-  // Errors: empty query, missing host, non-array reply, API failure (with and without continue on fail).
+  // Errors: empty query, non-array reply, API failure (with and without continue on fail).
   await assert.rejects(run({ operation: 'searchAgents', query: '  ', returnAll: true }, agents), /Enter a query/);
-  await assert.rejects(run({ operation: 'listRoles' }, [], { host: '' }), /RapidAPI Host/);
   await assert.rejects(run({ operation: 'listRoles' }, { message: 'nope' }), /Unexpected response/);
   await assert.rejects(run({ operation: 'listRoles' }, [], { fail: true }));
   r = await run({ operation: 'listRoles' }, [], { fail: true, continueOnFail: true });
@@ -66,6 +60,9 @@ async function run(params, response, opts) {
   // Credential: sends the key and host headers, and tests against /api/categories.
   const cred = new AiAgentsMarketplaceApi();
   assert.deepStrictEqual(Object.keys(cred.authenticate.properties.headers), ['X-RapidAPI-Key', 'X-RapidAPI-Host']);
+  assert.strictEqual(cred.authenticate.properties.headers['X-RapidAPI-Host'], API_HOST);
+  assert.deepStrictEqual(cred.properties.map((p) => p.name), ['apiKey']);
+  assert.strictEqual(cred.test.request.baseURL, `https://${API_HOST}`);
   assert.strictEqual(cred.test.request.url, '/api/categories');
 
   // The package manifest points at files that exist.

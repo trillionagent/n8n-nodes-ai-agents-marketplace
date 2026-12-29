@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-ai-agents-marketplace",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "n8n node for the AI Agents Marketplace: search AI agents and list categories and roles.",
   "keywords": [
     "n8n-community-node-package",
@@ -51,14 +51,5 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
-  },
-  "dependencies": {
-    "sqlite3": "^6.0.1"
-  },
-  "allowScripts": {
-    "cpu-features@0.0.10": true,
-    "isolated-vm@7.0.3": true,
-    "sqlite3@6.0.1": true,
-    "ssh2@1.15.0": true
   }
 }

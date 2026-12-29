@@ -4,7 +4,7 @@
   "codexVersion": "1.0",
   "categories": ["Miscellaneous"],
   "resources": {
-    "credentialDocumentation": [{ "url": "https://trillionagent.com" }],
+    "credentialDocumentation": [{ "url": "https://rapidapi.com/trillionagent/api/ai-agents-marketplace" }],
     "primaryDocumentation": [{ "url": "https://trillionagent.com" }]
   }
 }

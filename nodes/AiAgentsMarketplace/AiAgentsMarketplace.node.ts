@@ -17,10 +17,8 @@ const PATHS: Record<Operation, string> = {
 	listRoles: '/api/roles',
 };
 
-/** The host name only: strips a scheme, any path and surrounding spaces, so a pasted URL still works. */
-export function cleanHost(value: string): string {
-	return value.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-}
+/** The API's RapidAPI host. It is fixed: this node only talks to the AI Agents Marketplace API. */
+export const API_HOST = 'ai-agents-marketplace.p.rapidapi.com';
 
 export class AiAgentsMarketplace implements INodeType {
 	description: INodeTypeDescription = {
@@ -104,18 +102,13 @@ export class AiAgentsMarketplace implements INodeType {
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 		const items = this.getInputData();
 		const returnData: INodeExecutionData[] = [];
-		const credentials = await this.getCredentials('aiAgentsMarketplaceApi');
-		const host = cleanHost(String(credentials.host ?? ''));
-		if (!host) {
-			throw new NodeOperationError(this.getNode(), 'Set the RapidAPI Host in the AI Agents Marketplace credentials.');
-		}
 
 		for (let i = 0; i < items.length; i++) {
 			try {
 				const operation = this.getNodeParameter('operation', i) as Operation;
 				const options: IHttpRequestOptions = {
 					method: 'GET',
-					url: `https://${host}${PATHS[operation]}`,
+					url: `https://${API_HOST}${PATHS[operation]}`,
 					json: true,
 				};
 				if (operation === 'searchAgents') {

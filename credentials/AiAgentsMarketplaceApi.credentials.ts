@@ -10,7 +10,7 @@ export class AiAgentsMarketplaceApi implements ICredentialType {
 
 	displayName = 'AI Agents Marketplace API';
 
-	documentationUrl = 'https://trillionagent.com';
+	documentationUrl = 'https://rapidapi.com/trillionagent/api/ai-agents-marketplace';
 
 	icon = { light: 'file:aiagentsmarketplace.svg', dark: 'file:aiagentsmarketplace.dark.svg' } as const;
 
@@ -22,17 +22,8 @@ export class AiAgentsMarketplaceApi implements ICredentialType {
 			typeOptions: { password: true },
 			default: '',
 			required: true,
-			description: 'Your RapidAPI application key (X-RapidAPI-Key). Subscribe to the AI Agents Marketplace API on RapidAPI to get one.',
-		},
-		{
-			displayName: 'RapidAPI Host',
-			name: 'host',
-			type: 'string',
-			default: '',
-			required: true,
-			placeholder: 'e.g. your-api-name.p.rapidapi.com',
 			description:
-				'The X-RapidAPI-Host value shown in the code snippets on the API\'s RapidAPI page. Enter the host name only, without https://.',
+				'Your RapidAPI application key (X-RapidAPI-Key). Subscribe to the AI Agents Marketplace API on RapidAPI (a free plan is available) to get one: https://rapidapi.com/trillionagent/api/ai-agents-marketplace',
 		},
 	];
 
@@ -41,14 +32,14 @@ export class AiAgentsMarketplaceApi implements ICredentialType {
 		properties: {
 			headers: {
 				'X-RapidAPI-Key': '={{$credentials.apiKey}}',
-				'X-RapidAPI-Host': '={{$credentials.host}}',
+				'X-RapidAPI-Host': 'ai-agents-marketplace.p.rapidapi.com',
 			},
 		},
 	};
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '=https://{{$credentials.host}}',
+			baseURL: 'https://ai-agents-marketplace.p.rapidapi.com',
 			url: '/api/categories',
 			method: 'GET',
 		},
